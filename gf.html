@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💌 Happy 3rd Monthsary Langga ko</title>
+  <style>
+    :root{
+      --bg:#fff0f5;           /* lavenderblush */
+      --env:#ffcad4;          /* soft pink */
+      --env-dark:#f4a5b7;     /* darker pink for flap */
+      --seal:#ff4d6d;         /* heart seal */
+      --paper:#fffef9;        /* letter paper */
+      --ink:#333;             /* text color */
+      --shadow: 0 20px 40px rgba(0,0,0,.15);
+    }
+
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 800px at 50% 20%, #ffe9f0 0%, var(--bg) 55%);
+    }
+    .wrap{
+      min-height:100%;
+      display:grid;
+      place-items:center;
+      padding:24px;
+    }
+
+    .scene{
+      position:relative;
+      width:min(92vw,540px);
+      height:min(70vh,420px);
+      display:grid;
+      place-items:center;
+      perspective:1200px;
+    }
+
+    .envelope{
+      position:relative;
+      width:100%;
+      max-width:560px;
+      height:330px;
+      transform-style:preserve-3d;
+      transition: transform .9s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .body{
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, var(--env) 0%, #ffc9de 100%);
+      border-radius:18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .body:after{
+      content:""; position:absolute; inset:auto 0 0 0; height:64%;
+      background:conic-gradient(from 45deg at 50% 100%, var(--env) 0 25%, var(--env-dark) 0 75%, var(--env) 0);
+      clip-path: polygon(0 0, 50% 70%, 100% 0, 100% 100%, 0 100%);
+      opacity:.9;
+    }
+
+    .flap{
+      position:absolute; left:0; right:0; top:0; height:62%;
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform .9s cubic-bezier(.2,.8,.2,1);
+      filter: drop-shadow(0 14px 18px rgba(0,0,0,.18));
+    }
+    .flap > .triangle{
+      width:100%; height:100%;
+      background: linear-gradient(180deg, var(--env-dark) 0%, #ffb0c3 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius:18px;
+      border-top-right-radius:18px;
+    }
+
+    .seal{
+      position:absolute; left:50%; top:46%; transform: translate(-50%,-50%);
+      width:74px; height:74px; border-radius:999px; background:#ffd7df;
+      display:grid; place-items:center; box-shadow:0 6px 12px rgba(0,0,0,.15) inset, 0 2px 6px rgba(0,0,0,.2);
+      cursor:pointer; user-select:none;
+      transition: transform .2s ease;
+    }
+    .seal:active{ transform: translate(-50%,-50%) scale(.96); }
+    .heart{
+      width:36px; height:36px; position:relative; transform:rotate(-45deg);
+      background:var(--seal);
+      box-shadow: 0 2px 0 rgba(0,0,0,.08) inset;
+    }
+    .heart:before, .heart:after{
+      content:""; position:absolute; width:36px; height:36px; background:var(--seal);
+      border-radius:50%;
+    }
+    .heart:before{ left:0; top:-18px; }
+    .heart:after{ left:18px; top:0; }
+
+    .letter{
+      position:absolute; left:50%; transform:translateX(-50%);
+      bottom:16px; width:86%; max-height:84%;
+      background: var(--paper);
+      border-radius:14px; box-shadow: 0 12px 24px rgba(0,0,0,.18);
+      padding:22px min(24px,4vw);
+      line-height:1.55; color:var(--ink);
+      overflow:auto;
+      transform-origin: bottom center;
+      transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s ease;
+      opacity:0; transform: translateX(-50%) translateY(16px) scale(.96);
+    }
+
+    .letter h2{margin:0 0 8px; font-size:1.25rem; letter-spacing:.3px}
+    .letter p{margin:.4em 0}
+    .letter .sig{margin-top:12px; font-weight:600}
+
+    .open .flap{ transform: rotateX(-160deg); }
+    .open .letter{ opacity:1; transform: translateX(-50%) translateY(-8px) scale(1); }
+    .open .envelope{ transform: translateY(-6px) rotateX(8deg); }
+
+    .floaters{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .floater{
+      position:absolute; bottom:-20px; font-size:18px; opacity:0; animation: floatUp 3.5s ease-out forwards;
+    }
+    @keyframes floatUp{
+      0%{ transform: translateY(0) scale(.8); opacity:0 }
+      10%{ opacity:1 }
+      80%{ opacity:1 }
+      100%{ transform: translateY(-240px) scale(1.2); opacity:0 }
+    }
+
+    .actions{ margin-top:18px; text-align:center }
+    .btn{
+      display:inline-block; padding:10px 16px; border-radius:999px; border:0; cursor:pointer;
+      background:#ff6b8a; color:white; font-weight:600; letter-spacing:.3px; box-shadow:0 8px 18px rgba(255,107,138,.45);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover{ transform: translateY(-1px); filter:brightness(1.05) }
+
+    @media (max-width:520px){
+      .scene{ height: 72vh; }
+      .letter{ font-size: 0.97rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="scene" id="scene">
+      <div class="envelope" id="envelope">
+        <div class="body"></div>
+        <div class="flap"><div class="triangle"></div></div>
+        <div class="seal" id="seal" aria-label="Open letter" title="Open letter">
+          <div class="heart"></div>
+        </div>
+        <article class="letter" id="letter" aria-live="polite">
+          <h2>Happy 3rd Monthsary Langga ko ❤️</h2>
+          <p>I can’t believe it’s already been three months since we started this beautiful journey together. Every single day with you has been nothing but happiness, laughter, and love. You’ve made my life brighter in ways I never imagined, and for that, I am endlessly thankful.</p>
+          <p>I’m so grateful for your love, your patience, and the way you understand me even without words. You make me feel safe, cared for, and truly loved. Every moment with you is something I treasure — from our little conversations to the big dreams we talk about for the future.</p>
+          <p>Thank you for being my partner, my best friend, and my inspiration. I promise to keep loving you more with each day that passes. Here’s to many more months and years of making memories together.</p>
+          <p class="sig">I love you Sachie yesterday, today, and always. 💕</p>
+          <div class="actions">
+            <button class="btn" id="replay">I love you ❤️</button>
+            <button class="btn" id="print" style="margin-left:8px">Print Letter</button>
+          </div>
+        </article>
+        <div class="floaters" id="floaters" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const scene = document.getElementById('scene');
+    const envelope = document.getElementById('envelope');
+    const seal = document.getElementById('seal');
+    const floaters = document.getElementById('floaters');
+
+    function toggleOpen(){
+      envelope.classList.toggle('open');
+      burstHearts();
+    }
+
+    function burstHearts(){
+      floaters.innerHTML = '';
+      const hearts = ['💖','💘','💝','💗','💓','💕'];
+      const count = 14;
+      for(let i=0;i<count;i++){
+        const span = document.createElement('span');
+        span.className = 'floater';
+        span.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+        span.style.left = Math.floor(Math.random()*88 + 6) + '%';
+        span.style.animationDelay = (Math.random()*0.8) + 's';
+        span.style.fontSize = (16 + Math.random()*14) + 'px';
+        floaters.appendChild(span);
+      }
+    }
+
+    seal.addEventListener('click', toggleOpen);
+
+    scene.addEventListener('mousemove', (e)=>{
+      const r = scene.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      envelope.style.transform = `rotateX(${y*-6}deg) rotateY(${x*8}deg)`;
+    });
+    scene.addEventListener('mouseleave', ()=> envelope.style.transform = '');
+
+    document.getElementById('replay').addEventListener('click', burstHearts);
+    document.getElementById('print').addEventListener('click', ()=> window.print());
+
+    setTimeout(()=>{ envelope.classList.add('open'); burstHearts(); }, 900);
+  </script>
+</body>
+</html>
